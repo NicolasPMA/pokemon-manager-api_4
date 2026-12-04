@@ -140,7 +140,7 @@ Pré-requisito: **Docker** e **Docker Compose** instalados.
 git clone https://github.com/NicolasPMA/pokemon-manager-api_4.git
 
 # 2. Acesse a pasta
-cd pokemon-manager-api
+cd pokemon-manager-api_4
 
 # 3. Configure as variáveis de ambiente (no PowerShell: Copy-Item .env.example .env)
 cp .env.example .env
@@ -175,7 +175,7 @@ git clone https://github.com/NicolasPMA/pokemon-manager-api_4.git
 ### 2. Entrar na pasta do projeto
 
 ```bash
-cd pokemon-manager-api
+cd pokemon-manager-api_4
 ```
 
 ### 3. Instalar as dependências
