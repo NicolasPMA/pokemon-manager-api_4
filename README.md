@@ -1,6 +1,6 @@
 # 🎮 PokéManager API
 
-[![CI](https://github.com/Davi394/pokemon-manager-api/actions/workflows/ci.yml/badge.svg)](https://github.com/Davi394/pokemon-manager-api/actions/workflows/ci.yml)
+[![CI](https://github.com/NicolasPMA/pokemon-manager-api_4/actions/workflows/ci.yml/badge.svg)](https://github.com/NicolasPMA/pokemon-manager-api_4/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript)
 ![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=node.js)
 ![Express](https://img.shields.io/badge/Express-5-000000?logo=express)
@@ -11,9 +11,9 @@
 
 API RESTful para gerenciamento de Treinadores e Pokémons desenvolvida na disciplina **Tópicos Especiais em Engenharia de Software** (UFF).
 
-🔗 **URL de Produção:** [https://pokemanager-api-eowk.onrender.com](https://pokemanager-api-eowk.onrender.com)
+🔗 **URL de Produção:** [https://pokemanager-api-nicolas.onrender.com](https://pokemanager-api-nicolas.onrender.com)
 
-📖 **Documentação Swagger:** [https://pokemanager-api-eowk.onrender.com/api/docs](https://pokemanager-api-eowk.onrender.com/api/docs)
+📖 **Documentação Swagger:** [https://pokemanager-api-nicolas.onrender.com/api/docs](https://pokemanager-api-nicolas.onrender.com/api/docs)
 
 > ⏳ O plano gratuito do Render "dorme" após 15 minutos sem uso: a primeira requisição pode levar cerca de 1 minuto. A URL principal redireciona para o Swagger.
 
@@ -66,12 +66,12 @@ src/
 
 ### Responsabilidade das camadas
 
-| Camada | Responsabilidade |
-|---|---|
-| **Domain** | Entidades, regras de negócio, erros e contratos (repositórios e gateway da PokéAPI) |
-| **Application** | Casos de uso que orquestram as regras de negócio |
-| **Infrastructure** | Implementações técnicas: Prisma, PokéAPI (Fetch), Express, Zod e middlewares |
-| **Main** | Configuração, composição das dependências (factories) e inicialização do servidor |
+| Camada             | Responsabilidade                                                                    |
+| ------------------ | ----------------------------------------------------------------------------------- |
+| **Domain**         | Entidades, regras de negócio, erros e contratos (repositórios e gateway da PokéAPI) |
+| **Application**    | Casos de uso que orquestram as regras de negócio                                    |
+| **Infrastructure** | Implementações técnicas: Prisma, PokéAPI (Fetch), Express, Zod e middlewares        |
+| **Main**           | Configuração, composição das dependências (factories) e inicialização do servidor   |
 
 Os casos de uso dependem apenas de **interfaces** (`IPokemonRepository`, `ITrainerRepository`, `ICaptureRepository` e `IPokeApiGateway`). As implementações concretas são escolhidas somente nas **factories**.
 
@@ -137,7 +137,7 @@ Pré-requisito: **Docker** e **Docker Compose** instalados.
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/Davi394/pokemon-manager-api.git
+git clone https://github.com/NicolasPMA/pokemon-manager-api_4.git
 
 # 2. Acesse a pasta
 cd pokemon-manager-api
@@ -169,7 +169,7 @@ Para parar: `docker compose down` (ou `docker compose down -v` para apagar tamb�
 ### 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/Davi394/pokemon-manager-api.git
+git clone https://github.com/NicolasPMA/pokemon-manager-api_4.git
 ```
 
 ### 2. Entrar na pasta do projeto
@@ -186,7 +186,7 @@ npm install
 
 ### 4. Criar o banco de dados
 
-Crie um banco chamado `pokemanager_db`. Pode ser pelo **pgAdmin** (botão direito em *Databases* > *Create* > *Database...*) ou pelo terminal:
+Crie um banco chamado `pokemanager_db`. Pode ser pelo **pgAdmin** (botão direito em _Databases_ > _Create_ > _Database..._) ou pelo terminal:
 
 ```bash
 psql -U postgres -c "CREATE DATABASE pokemanager_db;"
@@ -240,23 +240,23 @@ npm run dev
 
 O comando gera a documentação Swagger e inicia o servidor.
 
-| Recurso | Endereço |
-|---|---|
-| API (base) | `http://localhost:3333/api/v1` |
+| Recurso              | Endereço                         |
+| -------------------- | -------------------------------- |
+| API (base)           | `http://localhost:3333/api/v1`   |
 | Documentação Swagger | `http://localhost:3333/api/docs` |
 
 ---
 
 ## 🔐 Variáveis de Ambiente
 
-| Variável | Descrição | Exemplo (fictício) |
-|---|---|---|
-| `PORT` | Porta do servidor HTTP | `3333` |
-| `NODE_ENV` | Ambiente de execução (`development`, `test` ou `production`). Em `development`, o Prisma exibe as queries SQL no terminal | `development` |
-| `DATABASE_URL` | String de conexão com o PostgreSQL usada pelo Prisma | `postgresql://postgres:SUA_SENHA_AQUI@localhost:5432/pokemanager_db?schema=public` |
-| `JWT_SECRET` | Segredo usado para assinar os tokens JWT (mínimo de 32 caracteres) | `troque_por_um_valor_aleatorio_com_no_minimo_32_caracteres` |
-| `JWT_EXPIRES_IN` | Validade do access token (número seguido de `s`, `m`, `h` ou `d`) | `15m` |
-| `FRONTEND_URL` | Origem do frontend autorizada pelo CORS | `http://localhost:3000` |
+| Variável         | Descrição                                                                                                                 | Exemplo (fictício)                                                                 |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `PORT`           | Porta do servidor HTTP                                                                                                    | `3333`                                                                             |
+| `NODE_ENV`       | Ambiente de execução (`development`, `test` ou `production`). Em `development`, o Prisma exibe as queries SQL no terminal | `development`                                                                      |
+| `DATABASE_URL`   | String de conexão com o PostgreSQL usada pelo Prisma                                                                      | `postgresql://postgres:SUA_SENHA_AQUI@localhost:5432/pokemanager_db?schema=public` |
+| `JWT_SECRET`     | Segredo usado para assinar os tokens JWT (mínimo de 32 caracteres)                                                        | `troque_por_um_valor_aleatorio_com_no_minimo_32_caracteres`                        |
+| `JWT_EXPIRES_IN` | Validade do access token (número seguido de `s`, `m`, `h` ou `d`)                                                         | `15m`                                                                              |
+| `FRONTEND_URL`   | Origem do frontend autorizada pelo CORS                                                                                   | `http://localhost:3000`                                                            |
 
 Todas as variáveis são validadas com **Zod** na inicialização. `PORT`, `NODE_ENV`, `JWT_EXPIRES_IN` e `FRONTEND_URL` têm valores padrão; `DATABASE_URL` e `JWT_SECRET` são obrigatórias.
 
@@ -266,10 +266,10 @@ Todas as variáveis são validadas com **Zod** na inicialização. `PORT`, `NODE
 
 Os testes usam **Jest** (com `ts-jest`) e **Supertest** e ficam na pasta `tests/`:
 
-| Tipo | Onde | O que cobre | Precisa de banco? |
-|---|---|---|---|
-| Unitários (17) | `tests/unit/` | Casos de uso isolados com repositórios em memória e dublês (`FakeHashProvider`, gateway falso da PokéAPI): cadastro, login, captura (limite de 6 Pokémons), soltar Pokémon e troca de papel | Não |
-| E2E (9) | `tests/integration/` | Rotas HTTP de ponta a ponta com Supertest: Register, Login, Catch e List | Sim, um PostgreSQL de **testes** |
+| Tipo           | Onde                 | O que cobre                                                                                                                                                                                 | Precisa de banco?                |
+| -------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Unitários (17) | `tests/unit/`        | Casos de uso isolados com repositórios em memória e dublês (`FakeHashProvider`, gateway falso da PokéAPI): cadastro, login, captura (limite de 6 Pokémons), soltar Pokémon e troca de papel | Não                              |
+| E2E (9)        | `tests/integration/` | Rotas HTTP de ponta a ponta com Supertest: Register, Login, Catch e List                                                                                                                    | Sim, um PostgreSQL de **testes** |
 
 ```bash
 # Testes unitários (não precisam de banco)
@@ -299,15 +299,15 @@ npm test                    # roda unitários + E2E
 
 O `Dockerfile` usa **multi-stage build** (Aula 21) com `node:22-alpine`:
 
-| Estágio | O que faz |
-|---|---|
-| `deps` | Instala só as dependências de produção (`npm ci --omit=dev`) |
-| `builder` | Instala tudo, gera o Prisma Client e compila TypeScript → JavaScript (`npm run build`) |
-| `runner` | Imagem final: só as dependências de produção, o código compilado e as migrations; roda como o usuário `node` (não root) |
+| Estágio   | O que faz                                                                                                               |
+| --------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `deps`    | Instala só as dependências de produção (`npm ci --omit=dev`)                                                            |
+| `builder` | Instala tudo, gera o Prisma Client e compila TypeScript → JavaScript (`npm run build`)                                  |
+| `runner`  | Imagem final: só as dependências de produção, o código compilado e as migrations; roda como o usuário `node` (não root) |
 
 Ao iniciar, o contêiner executa `prisma migrate deploy` e depois `node dist/src/main/server.js`.
 
-O `docker-compose.yml` sobe dois serviços: `postgres` (PostgreSQL 17, com *healthcheck*) e `api` (construída pelo `Dockerfile`), que só inicia depois que o banco estiver pronto.
+O `docker-compose.yml` sobe dois serviços: `postgres` (PostgreSQL 17, com _healthcheck_) e `api` (construída pelo `Dockerfile`), que só inicia depois que o banco estiver pronto.
 
 ---
 
@@ -315,10 +315,10 @@ O `docker-compose.yml` sobe dois serviços: `postgres` (PostgreSQL 17, com *heal
 
 O arquivo `.github/workflows/ci.yml` roda a **cada push e a cada Pull Request**, com três jobs:
 
-| Job | Etapas |
-|---|---|
-| **Lint e Typecheck** | `npm ci` → `prisma generate` → `npm run lint` → `npm run typecheck` |
-| **Testes (unitários + E2E)** | Sobe um PostgreSQL temporário → `prisma migrate deploy` → `npm run test:ci` (26 testes com cobertura) |
+| Job                          | Etapas                                                                                                                                         |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Lint e Typecheck**         | `npm ci` → `prisma generate` → `npm run lint` → `npm run typecheck`                                                                            |
+| **Testes (unitários + E2E)** | Sobe um PostgreSQL temporário → `prisma migrate deploy` → `npm run test:ci` (26 testes com cobertura)                                          |
 | **Docker (build + compose)** | `docker compose up -d --build` → confere o Swagger, uma rota pública e um cadastro gravando no banco → mostra os logs → derruba os contêineres |
 
 O selo **CI** no topo deste README mostra o resultado mais recente na `main`.
@@ -327,10 +327,10 @@ O selo **CI** no topo deste README mostra o resultado mais recente na `main`.
 
 ## ☁️ Deploy (Render + Neon)
 
-| Parte | Serviço | Detalhes |
-|---|---|---|
-| API | **Render** (Web Service, runtime Docker, plano Free) | Publica automaticamente a cada push na `main`, usando o mesmo `Dockerfile` |
-| Banco | **Neon** (PostgreSQL gerenciado) | As migrations são aplicadas pelo próprio contêiner a cada deploy |
+| Parte | Serviço                                              | Detalhes                                                                   |
+| ----- | ---------------------------------------------------- | -------------------------------------------------------------------------- |
+| API   | **Render** (Web Service, runtime Docker, plano Free) | Publica automaticamente a cada push na `main`, usando o mesmo `Dockerfile` |
+| Banco | **Neon** (PostgreSQL gerenciado)                     | As migrations são aplicadas pelo próprio contêiner a cada deploy           |
 
 As variáveis de produção (`NODE_ENV=production`, `DATABASE_URL` do Neon, `JWT_SECRET` exclusivo de produção e `JWT_EXPIRES_IN`) ficam **apenas no painel do Render**, nunca no repositório. A `PORT` é definida pelo próprio Render. Em produção, a API confia no proxy do Render (`trust proxy`) para identificar o IP real no rate limit, e o Swagger usa um servidor relativo (`/api/v1`), por isso funciona tanto local quanto em produção.
 
@@ -338,31 +338,31 @@ As variáveis de produção (`NODE_ENV=production`, `DATABASE_URL` do Neon, `JWT
 
 ## 📜 Scripts Disponíveis
 
-| Comando | Função |
-|---|---|
-| `npm run dev` | Gera o Swagger e inicia o servidor em modo de desenvolvimento |
-| `npm run build` | Gera o Swagger, compila o TypeScript, resolve os aliases (`tsc-alias`) e copia o `swagger-output.json` para `dist/` |
-| `npm start` | Executa a versão compilada (`dist/`), como em produção |
-| `npm run typecheck` | Verifica os tipos do TypeScript sem gerar arquivos |
-| `npm run lint` | Analisa `src/` e `tests/` com ESLint e Prettier |
-| `npm run lint:fix` | Executa o ESLint aplicando correções automáticas quando possível |
-| `npm run format` | Formata `src/` e `tests/` com o Prettier |
-| `npm run swagger` | Gera o arquivo da especificação Swagger/OpenAPI |
-| `npm test` | Roda os testes unitários e depois os E2E |
-| `npm run test:unit` | Roda só os testes unitários (sem banco) |
-| `npm run test:integration` | Roda só os testes E2E, carregando o `.env.test` |
-| `npm run test:db:migrate` | Aplica as migrations no banco de testes (`.env.test`) |
-| `npm run test:coverage` | Testes unitários com relatório de cobertura |
-| `npm run test:ci` | Todos os testes com cobertura (usado no GitHub Actions) |
+| Comando                    | Função                                                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`              | Gera o Swagger e inicia o servidor em modo de desenvolvimento                                                       |
+| `npm run build`            | Gera o Swagger, compila o TypeScript, resolve os aliases (`tsc-alias`) e copia o `swagger-output.json` para `dist/` |
+| `npm start`                | Executa a versão compilada (`dist/`), como em produção                                                              |
+| `npm run typecheck`        | Verifica os tipos do TypeScript sem gerar arquivos                                                                  |
+| `npm run lint`             | Analisa `src/` e `tests/` com ESLint e Prettier                                                                     |
+| `npm run lint:fix`         | Executa o ESLint aplicando correções automáticas quando possível                                                    |
+| `npm run format`           | Formata `src/` e `tests/` com o Prettier                                                                            |
+| `npm run swagger`          | Gera o arquivo da especificação Swagger/OpenAPI                                                                     |
+| `npm test`                 | Roda os testes unitários e depois os E2E                                                                            |
+| `npm run test:unit`        | Roda só os testes unitários (sem banco)                                                                             |
+| `npm run test:integration` | Roda só os testes E2E, carregando o `.env.test`                                                                     |
+| `npm run test:db:migrate`  | Aplica as migrations no banco de testes (`.env.test`)                                                               |
+| `npm run test:coverage`    | Testes unitários com relatório de cobertura                                                                         |
+| `npm run test:ci`          | Todos os testes com cobertura (usado no GitHub Actions)                                                             |
 
 ### Comandos do Prisma
 
-| Comando | Função |
-|---|---|
-| `npx prisma migrate deploy` | Aplica as migrations existentes no banco |
-| `npx prisma migrate dev --name <nome>` | Cria e aplica uma nova migration (durante o desenvolvimento) |
-| `npx prisma generate` | Gera o Prisma Client a partir do `schema.prisma` |
-| `npx prisma studio` | Abre uma interface gráfica para visualizar o banco no navegador |
+| Comando                                | Função                                                          |
+| -------------------------------------- | --------------------------------------------------------------- |
+| `npx prisma migrate deploy`            | Aplica as migrations existentes no banco                        |
+| `npx prisma migrate dev --name <nome>` | Cria e aplica uma nova migration (durante o desenvolvimento)    |
+| `npx prisma generate`                  | Gera o Prisma Client a partir do `schema.prisma`                |
+| `npx prisma studio`                    | Abre uma interface gráfica para visualizar o banco no navegador |
 
 ---
 
@@ -372,32 +372,32 @@ Todas as rotas têm o prefixo `/api/v1`.
 
 ### Catálogo local de Pokémons (Entrega 1, agora persistido no PostgreSQL)
 
-| Método | Endpoint | Descrição | Sucesso |
-|---|---|---|---|
-| GET | `/api/v1/pokemons` | Lista os Pokémons do catálogo (filtro opcional `?type=`) | `200 OK` |
-| POST | `/api/v1/pokemons` | Cadastra um Pokémon no catálogo | `201 Created` |
-| GET | `/api/v1/pokemons/:id` | Busca um Pokémon pelo ID | `200 OK` |
-| PUT | `/api/v1/pokemons/:id` | Atualiza um Pokémon | `200 OK` |
-| DELETE | `/api/v1/pokemons/:id` | Remove um Pokémon | `204 No Content` |
+| Método | Endpoint               | Descrição                                                | Sucesso          |
+| ------ | ---------------------- | -------------------------------------------------------- | ---------------- |
+| GET    | `/api/v1/pokemons`     | Lista os Pokémons do catálogo (filtro opcional `?type=`) | `200 OK`         |
+| POST   | `/api/v1/pokemons`     | Cadastra um Pokémon no catálogo                          | `201 Created`    |
+| GET    | `/api/v1/pokemons/:id` | Busca um Pokémon pelo ID                                 | `200 OK`         |
+| PUT    | `/api/v1/pokemons/:id` | Atualiza um Pokémon                                      | `200 OK`         |
+| DELETE | `/api/v1/pokemons/:id` | Remove um Pokémon                                        | `204 No Content` |
 
 ### Pokédex e Treinadores (Entrega 2)
 
-| Método | Endpoint | Descrição | Sucesso |
-|---|---|---|---|
-| GET | `/api/v1/pokedex/search?name=pikachu` | Consulta um Pokémon direto na PokéAPI oficial | `200 OK` |
-| POST | `/api/v1/trainers` | Cadastra um treinador (desde a Entrega 3, exige `password`, como o register) | `201 Created` |
-| POST | `/api/v1/trainers/:trainerId/captures` 🔒 | Captura um Pokémon para o time do treinador (o `trainerId` deve ser o do token) | `201 Created` |
-| GET | `/api/v1/trainers/:trainerId/team` | Lista o time atual do treinador (público) | `200 OK` |
+| Método | Endpoint                                  | Descrição                                                                       | Sucesso       |
+| ------ | ----------------------------------------- | ------------------------------------------------------------------------------- | ------------- |
+| GET    | `/api/v1/pokedex/search?name=pikachu`     | Consulta um Pokémon direto na PokéAPI oficial                                   | `200 OK`      |
+| POST   | `/api/v1/trainers`                        | Cadastra um treinador (desde a Entrega 3, exige `password`, como o register)    | `201 Created` |
+| POST   | `/api/v1/trainers/:trainerId/captures` 🔒 | Captura um Pokémon para o time do treinador (o `trainerId` deve ser o do token) | `201 Created` |
+| GET    | `/api/v1/trainers/:trainerId/team`        | Lista o time atual do treinador (público)                                       | `200 OK`      |
 
 ### Autenticação, time do treinador e papéis (Entrega 3)
 
-| Método | Endpoint | Descrição | Sucesso |
-|---|---|---|---|
-| POST | `/api/v1/auth/register` | Cadastra um treinador com senha criptografada | `201 Created` |
-| POST | `/api/v1/auth/login` | Autentica e emite o JWT (Bearer) e o refresh token | `200 OK` |
-| POST | `/api/v1/me/team/catch` 🔒 | Captura um Pokémon para o time do treinador autenticado | `201 Created` |
-| DELETE | `/api/v1/me/team/:captureId` 🔒 | Solta um Pokémon (apenas o dono da captura) | `204 No Content` |
-| PATCH | `/api/v1/trainers/:id/role` 🔒👑 | Altera o papel de um treinador (apenas `GYM_LEADER`) | `200 OK` |
+| Método | Endpoint                         | Descrição                                               | Sucesso          |
+| ------ | -------------------------------- | ------------------------------------------------------- | ---------------- |
+| POST   | `/api/v1/auth/register`          | Cadastra um treinador com senha criptografada           | `201 Created`    |
+| POST   | `/api/v1/auth/login`             | Autentica e emite o JWT (Bearer) e o refresh token      | `200 OK`         |
+| POST   | `/api/v1/me/team/catch` 🔒       | Captura um Pokémon para o time do treinador autenticado | `201 Created`    |
+| DELETE | `/api/v1/me/team/:captureId` 🔒  | Solta um Pokémon (apenas o dono da captura)             | `204 No Content` |
+| PATCH  | `/api/v1/trainers/:id/role` 🔒👑 | Altera o papel de um treinador (apenas `GYM_LEADER`)    | `200 OK`         |
 
 🔒 exige `Authorization: Bearer <token>` · 👑 exige o papel `GYM_LEADER`
 
@@ -484,6 +484,7 @@ Resposta (`201 Created`):
 ```http
 POST /api/v1/trainers/:trainerId/captures
 ```
+
 > 🔒 **Desde a Entrega 3**, esta rota exige token, e o `trainerId` da URL precisa ser o do treinador autenticado (caso contrário, `403 Forbidden`). A forma recomendada é `POST /api/v1/me/team/catch`, que usa o ID do próprio token.
 
 ```json
@@ -546,9 +547,7 @@ GET /api/v1/trainers/:trainerId/team
       "name": "Ash Ketchum"
     },
     "total": 6,
-    "team": [
-      { "id": "...", "pokedexId": 25, "name": "pikachu", "...": "..." }
-    ]
+    "team": [{ "id": "...", "pokedexId": 25, "name": "pikachu", "...": "..." }]
   }
 }
 ```
@@ -563,18 +562,18 @@ GET /api/v1/trainers/:trainerId/team
 
 Todas as requisições são validadas na entrada pelo middleware `validateRequest` (princípio **Fail-Fast**), antes de chegarem ao controller. Dados inválidos retornam `400 Bad Request` com a lista dos campos com problema.
 
-| Rota | O que é validado |
-|---|---|
-| `GET /pokemons` | `type` (query): texto opcional, não vazio |
-| `POST /pokemons` | `id` (texto), `name` (mín. 2 caracteres), `type` (texto), `hp`, `attack` e `defense` (inteiros maiores que zero) |
-| `GET`, `PUT` e `DELETE /pokemons/:id` | `id` (params): texto não vazio |
-| `PUT /pokemons/:id` | corpo igual ao do POST, sem o `id` |
-| `GET /pokedex/search` | `name` (query): obrigatório, convertido para minúsculas; apenas letras, números e hífen |
-| `POST /trainers` | `name` (mín. 3 caracteres), `email` (formato válido, minúsculas), `city` (mín. 2 caracteres) |
-| `POST /trainers/:trainerId/captures` | `trainerId` (UUID) e `pokemonName` (mesmas regras do `name` da Pokédex) |
-| `GET /trainers/:trainerId/team` | `trainerId` (UUID) |
+| Rota                                  | O que é validado                                                                                                 |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `GET /pokemons`                       | `type` (query): texto opcional, não vazio                                                                        |
+| `POST /pokemons`                      | `id` (texto), `name` (mín. 2 caracteres), `type` (texto), `hp`, `attack` e `defense` (inteiros maiores que zero) |
+| `GET`, `PUT` e `DELETE /pokemons/:id` | `id` (params): texto não vazio                                                                                   |
+| `PUT /pokemons/:id`                   | corpo igual ao do POST, sem o `id`                                                                               |
+| `GET /pokedex/search`                 | `name` (query): obrigatório, convertido para minúsculas; apenas letras, números e hífen                          |
+| `POST /trainers`                      | `name` (mín. 3 caracteres), `email` (formato válido, minúsculas), `city` (mín. 2 caracteres)                     |
+| `POST /trainers/:trainerId/captures`  | `trainerId` (UUID) e `pokemonName` (mesmas regras do `name` da Pokédex)                                          |
+| `GET /trainers/:trainerId/team`       | `trainerId` (UUID)                                                                                               |
 
-Campos não previstos nos schemas são descartados automaticamente (proteção contra *Mass Assignment*).
+Campos não previstos nos schemas são descartados automaticamente (proteção contra _Mass Assignment_).
 
 Exemplo de resposta de validação:
 
@@ -621,13 +620,13 @@ Todas as respostas de erro seguem o mesmo formato:
 
 ### Status de erro utilizados
 
-| Status | Situação |
-|---|---|
-| `400 Bad Request` | Dados de entrada inválidos (Zod) |
-| `404 Not Found` | Pokémon do catálogo, treinador ou Pokémon da PokéAPI não encontrado |
-| `409 Conflict` | ID de Pokémon já cadastrado, e-mail de treinador já cadastrado ou time com 6 Pokémons |
-| `502 Bad Gateway` | PokéAPI indisponível, com erro ou sem resposta em até 5 segundos |
-| `500 Internal Server Error` | Erro inesperado ou não mapeado |
+| Status                      | Situação                                                                              |
+| --------------------------- | ------------------------------------------------------------------------------------- |
+| `400 Bad Request`           | Dados de entrada inválidos (Zod)                                                      |
+| `404 Not Found`             | Pokémon do catálogo, treinador ou Pokémon da PokéAPI não encontrado                   |
+| `409 Conflict`              | ID de Pokémon já cadastrado, e-mail de treinador já cadastrado ou time com 6 Pokémons |
+| `502 Bad Gateway`           | PokéAPI indisponível, com erro ou sem resposta em até 5 segundos                      |
+| `500 Internal Server Error` | Erro inesperado ou não mapeado                                                        |
 
 > **Mudança em relação à Entrega 1:** o cadastro de um Pokémon com ID já existente passou de `400 Bad Request` para **`409 Conflict`**, seguindo a hierarquia de erros apresentada nas aulas (conflito de estado não é erro de formato da requisição).
 
@@ -668,20 +667,20 @@ Exemplo de resposta do login (`200 OK`, valores fictícios):
 
 ## Rotas do treinador autenticado (`/me`)
 
-| Situação | Resposta |
-|---|---|
-| Sem token, formato diferente de `Bearer <token>` ou token inválido/expirado | `401 Unauthorized` |
-| Captura com o time cheio (6 Pokémons) | `409 Conflict` |
-| Soltar Pokémon de outro treinador | `403 Forbidden` (só o dono solta, inclusive para `GYM_LEADER`) |
-| Captura inexistente | `404 Not Found` |
-| `captureId` que não é UUID | `400 Bad Request` |
+| Situação                                                                    | Resposta                                                       |
+| --------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Sem token, formato diferente de `Bearer <token>` ou token inválido/expirado | `401 Unauthorized`                                             |
+| Captura com o time cheio (6 Pokémons)                                       | `409 Conflict`                                                 |
+| Soltar Pokémon de outro treinador                                           | `403 Forbidden` (só o dono solta, inclusive para `GYM_LEADER`) |
+| Captura inexistente                                                         | `404 Not Found`                                                |
+| `captureId` que não é UUID                                                  | `400 Bad Request`                                              |
 
 ## Papéis (RBAC)
 
-| Papel | Permissões |
-|---|---|
-| `TRAINER` (padrão) | Gerenciar o próprio time |
-| `GYM_LEADER` | Tudo do `TRAINER` e alterar o papel de qualquer treinador (`PATCH /trainers/:id/role`) |
+| Papel              | Permissões                                                                             |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| `TRAINER` (padrão) | Gerenciar o próprio time                                                               |
+| `GYM_LEADER`       | Tudo do `TRAINER` e alterar o papel de qualquer treinador (`PATCH /trainers/:id/role`) |
 
 O middleware `ensureRole(['GYM_LEADER'])` roda depois do `ensureAuthenticated`: sem token, `401`; papel insuficiente, `403`.
 
@@ -697,16 +696,16 @@ Depois disso, ele faz login e pode promover outros treinadores pela API. **O nov
 
 ## Proteções aplicadas
 
-| Proteção | Como |
-|---|---|
-| Senhas | `bcryptjs` com custo 8, atrás da interface `HashProvider` (camada de Domínio) |
-| Token | JWT HS256 com validade de 15 minutos (`JWT_EXPIRES_IN`) |
-| DTOs | `toTrainerResponse` lista só `id`, `name`, `email`, `city` e `role`: o hash nunca entra no JSON |
-| Helmet | Remove `X-Powered-By` e adiciona HSTS, `X-Frame-Options: DENY`, `nosniff` e Content-Security-Policy (liberando só o necessário para o Swagger) |
-| CORS | Aceita a origem de `FRONTEND_URL` e a da própria API (Swagger); outras origens recebem `403` |
-| Rate limit | 100 requisições a cada 15 min por IP em `/api` e **5 tentativas a cada 5 min** em `/auth/login` e `/auth/register` (`429 Too Many Requests`) |
-| Corpo das requisições | Limite de 10 kb |
-| Variáveis de ambiente | Validadas com Zod na inicialização (*fail-fast*) |
+| Proteção              | Como                                                                                                                                           |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Senhas                | `bcryptjs` com custo 8, atrás da interface `HashProvider` (camada de Domínio)                                                                  |
+| Token                 | JWT HS256 com validade de 15 minutos (`JWT_EXPIRES_IN`)                                                                                        |
+| DTOs                  | `toTrainerResponse` lista só `id`, `name`, `email`, `city` e `role`: o hash nunca entra no JSON                                                |
+| Helmet                | Remove `X-Powered-By` e adiciona HSTS, `X-Frame-Options: DENY`, `nosniff` e Content-Security-Policy (liberando só o necessário para o Swagger) |
+| CORS                  | Aceita a origem de `FRONTEND_URL` e a da própria API (Swagger); outras origens recebem `403`                                                   |
+| Rate limit            | 100 requisições a cada 15 min por IP em `/api` e **5 tentativas a cada 5 min** em `/auth/login` e `/auth/register` (`429 Too Many Requests`)   |
+| Corpo das requisições | Limite de 10 kb                                                                                                                                |
+| Variáveis de ambiente | Validadas com Zod na inicialização (_fail-fast_)                                                                                               |
 
 ## Testando pelo Swagger
 
@@ -722,10 +721,10 @@ Depois disso, ele faz login e pode promover outros treinadores pela API. **O nov
 - A implementação **`FetchPokeApiGateway`** fica em `src/infrastructure/providers` e usa a **Fetch API nativa do Node.js**, sem bibliotecas adicionais.
 - Cada consulta tem **tempo limite de 5 segundos** (`AbortSignal.timeout`).
 
-| Resposta da PokéAPI | Resultado na API |
-|---|---|
-| Sucesso | DTO formatado |
-| `404` (Pokémon inexistente) | `404 Not Found` |
+| Resposta da PokéAPI                     | Resultado na API  |
+| --------------------------------------- | ----------------- |
+| Sucesso                                 | DTO formatado     |
+| `404` (Pokémon inexistente)             | `404 Not Found`   |
 | Outro erro, falha de conexão ou timeout | `502 Bad Gateway` |
 
 ---
@@ -734,12 +733,12 @@ Depois disso, ele faz login e pode promover outros treinadores pela API. **O nov
 
 Os dados são armazenados no PostgreSQL. A estrutura do banco é definida em `prisma/schema.prisma` e versionada pelas migrations em `prisma/migrations/`.
 
-| Tabela | Conteúdo |
-|---|---|
-| `pokemons` | Catálogo local de Pokémons (Entrega 1) |
-| `trainers` | Treinadores (`email` com restrição `UNIQUE`; desde a Entrega 3, também `password_hash` e `role`) |
-| `captures` | Capturas, ligadas ao treinador por **chave estrangeira** (`trainer_id`) |
-| `refresh_tokens` | Refresh tokens emitidos no login (Entrega 3), apagados em cascata se o treinador for removido |
+| Tabela           | Conteúdo                                                                                         |
+| ---------------- | ------------------------------------------------------------------------------------------------ |
+| `pokemons`       | Catálogo local de Pokémons (Entrega 1)                                                           |
+| `trainers`       | Treinadores (`email` com restrição `UNIQUE`; desde a Entrega 3, também `password_hash` e `role`) |
+| `captures`       | Capturas, ligadas ao treinador por **chave estrangeira** (`trainer_id`)                          |
+| `refresh_tokens` | Refresh tokens emitidos no login (Entrega 3), apagados em cascata se o treinador for removido    |
 
 Diferente da Entrega 1, os dados **permanecem salvos** após reiniciar o servidor.
 
@@ -759,7 +758,7 @@ O `InMemoryPokemonRepository` continua no projeto, mas não é mais utilizado pe
 - **Entrega 3 — rotas antigas:** a captura por `POST /trainers/:trainerId/captures` passou a exigir token e dono; a listagem do time continua pública.
 - **Entrega 3 — soltar Pokémon:** apenas o dono da captura pode soltá-la, como pede a especificação (inclusive o `GYM_LEADER`).
 - **Entrega 3 — `app.ts` e `server.ts`:** a configuração da API fica no `app.ts` (middlewares na ordem da Aula 15) e o `server.ts` apenas inicia o servidor. Isso permite testar a API com Supertest sem abrir porta.
-- **Entrega 3 — `AppError` estende `Error`:** necessário para a integração com o `cors` e para ter *stack trace* nos logs; o formato das respostas de erro não mudou.
+- **Entrega 3 — `AppError` estende `Error`:** necessário para a integração com o `cors` e para ter _stack trace_ nos logs; o formato das respostas de erro não mudou.
 - **Entrega 3 — sanitização:** não foi aplicado o `express-mongo-sanitize` da Aula 15, porque o banco é relacional (o Prisma usa consultas parametrizadas) e o Zod já rejeita entradas fora do formato.
 - **Entrega 4 — Node 22:** usado no Docker e no CI (a linha 20 saiu de suporte em 2026).
 - **Entrega 4 — validação do Docker:** como o ambiente de desenvolvimento não suporta Docker Desktop, a imagem e o compose são validados pelo job de Docker do GitHub Actions e pelo build do Render.
@@ -792,9 +791,9 @@ A documentação é gerada automaticamente pelo `swagger-autogen` (OpenAPI 3.0) 
 http://localhost:3333/api/docs
 ```
 
-As rotas estão organizadas em cinco grupos: **Auth**, **Me**, **Pokemons**, **Pokedex** e **Trainers**. As rotas protegidas aparecem com um cadeado e podem ser testadas pelo botão **Authorize** (veja *Testando pelo Swagger*).
+As rotas estão organizadas em cinco grupos: **Auth**, **Me**, **Pokemons**, **Pokedex** e **Trainers**. As rotas protegidas aparecem com um cadeado e podem ser testadas pelo botão **Authorize** (veja _Testando pelo Swagger_).
 
-Em produção, a documentação está em [https://pokemanager-api-eowk.onrender.com/api/docs](https://pokemanager-api-eowk.onrender.com/api/docs).
+Em produção, a documentação está em [https://pokemanager-api-nicolas.onrender.com/api/docs](https://pokemanager-api-nicolas.onrender.com/api/docs).
 
 ---
 
@@ -847,6 +846,6 @@ Na Entrega 4, foram validados também:
 
 # 👤 Autor
 
-Desenvolvido por **Davi Coutinho Rangel**.
+Desenvolvido por **Nicolas Pereira de Mello Andrade**.
 
 Disciplina: **Tópicos Especiais em Engenharia de Software** — UFF.
